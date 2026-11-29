@@ -170,7 +170,7 @@ flowchart TD
 
 Download the pre-compiled binary:
 
-**[⬇ Download cmdwatch v1.3.2 — cmdwatch.exe](https://github.com/dellanio/cmdwatch/releases/latest/download/cmdwatch.exe)**
+**[⬇ Download cmdwatch v1.4.0 — cmdwatch.exe](https://github.com/dellanio/cmdwatch/releases/latest/download/cmdwatch.exe)**
 
 ### Install with Scoop (recommended on Windows)
 
@@ -376,6 +376,27 @@ disturb the event engine) and turns the difference in CPU time into a percentage
 - **Working directory and environment variables are not read**: they require `PROCESS_VM_READ` and fail on elevated processes.
 - **User and integrity level** come from the process token, read once per process (the token does not change while it lives); protected processes may not answer.
 - The list shows **every** process on the machine (500+ in normal use) — or only the ones you installed, with the **Hide Windows** button; the snapshot costs a few milliseconds.
+
+---
+
+## ✨ v1.4.0 — redesigned panel
+
+The window was rebuilt from scratch in an industrial style: square corners, acid yellow on
+near-black, and a layout that fits more of what matters on the same screen.
+
+![The redesigned panel](https://github.com/dellanio/cmdwatch/blob/main/docs/dashboard.png)
+
+- **New shell** — collapsible sidebar (icons when the window is narrow), a global search bar
+  in the header and a strip of live indicators: active sessions, windows detected, CPU,
+  memory, commands executed and monitoring time.
+- **New app icon** — the same identity in the taskbar, in the tray and in Explorer.
+- **English is now the default language.** Portuguese (Brazil) stays available, and the
+  choice is remembered between runs.
+- **Microsoft Store package** — the MSIX generator, the store listing (EN and PT-BR) and
+  the privacy policy are in the repository; the submission is prepared and waits only for
+  the Partner Center account.
+- **Everything else stays the same:** one executable, **369 KB**, no dependencies, no
+  network, no telemetry, no administrator rights.
 
 ---
 

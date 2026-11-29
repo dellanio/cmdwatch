@@ -170,7 +170,7 @@ flowchart TD
 
 Baixe o executável pronto para uso:
 
-**[⬇ Baixar cmdwatch v1.3.2 — cmdwatch.exe](https://github.com/dellanio/cmdwatch/releases/latest/download/cmdwatch.exe)**
+**[⬇ Baixar cmdwatch v1.4.0 — cmdwatch.exe](https://github.com/dellanio/cmdwatch/releases/latest/download/cmdwatch.exe)**
 
 ### Instalar pelo Scoop (recomendado no Windows)
 
@@ -379,6 +379,27 @@ motor de eventos) e a diferença do tempo de CPU vira o percentual:
 - **Diretório de trabalho e variáveis de ambiente não são lidos**: exigem `PROCESS_VM_READ` e falham em processo elevado.
 - **Usuário e integridade** vêm do token do processo, lidos uma vez por processo (o token não muda enquanto ele viver); processos protegidos podem não responder.
 - A lista mostra **todos** os processos da máquina (mais de 500 em uso comum) — ou só os que você instalou, com o botão **Esconder Windows**; o custo do retrato é de poucos milissegundos.
+
+---
+
+## ✨ v1.4.0 — painel redesenhado
+
+A janela foi refeita do zero em estilo industrial: cantos retos, amarelo ácido sobre
+quase-preto, e um layout que cabe mais do que importa na mesma tela.
+
+![O painel redesenhado](https://github.com/dellanio/cmdwatch/blob/main/docs/dashboard.png)
+
+- **Novo shell** — barra lateral retrátil (vira ícones quando a janela é estreita), busca
+  global no cabeçalho e uma faixa de indicadores ao vivo: sessões ativas, janelas
+  detectadas, CPU, memória, comandos executados e tempo de monitoramento.
+- **Ícone novo** — a mesma identidade na barra de tarefas, na bandeja e no Explorer.
+- **O inglês agora é o idioma padrão.** O português (Brasil) continua disponível, e a
+  escolha fica salva entre execuções.
+- **Pacote para a Microsoft Store** — o gerador do MSIX, a ficha da loja (EN e PT-BR) e a
+  política de privacidade estão no repositório; a submissão está preparada e só depende
+  da conta do Partner Center.
+- **Todo o resto continua igual:** um executável, **369 KB**, sem dependências, sem rede,
+  sem telemetria e sem privilégios de administrador.
 
 ---
 
