@@ -90,9 +90,12 @@ monitor de processos, cmd, batch, linha de comando, scripts, tarefas, desenvolve
 
 ## Imagens da loja
 
-Capturas (1440x880) já existem em `docs/`: `dashboard.png`, `processos-cpu.png`,
-`ocultar-windows.png`, `recolhido.png`, `menu-contexto.png`, `confirmacao.png`.
-A Store pede ao menos 1 captura; use de 4 a 6, em inglês para a ficha en-us.
-As atuais estão em português: gere versões em inglês com `tools/captura-readme.ps1`
-trocando `lang=pt-br` por `lang=en` antes de enviar. [PREENCHER]
+Capturas em inglês (1440x880) prontas em `docs/store/en/`: `dashboard.png`,
+`processos-cpu.png`, `ocultar-windows.png`, `recolhido.png`, `menu-contexto.png`,
+`confirmacao.png`. A Store pede ao menos 1 captura; envie as 6.
+
+As versões em português (usadas no README) estão em `docs/`. Para regerar as de
+inglês depois de uma nova versão:
+`tools\captura-readme.ps1 -Lang en -Dest docs\store\en`
+
 Ícone da loja (1:1, 300x300 ou maior): `assets/icon-preview.png` (512x512).

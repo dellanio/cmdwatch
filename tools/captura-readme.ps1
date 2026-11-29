@@ -2,7 +2,9 @@
 # so as janelas/sessoes da demonstracao aparecem (nada de titulos de outros apps).
 # Janelas visiveis: o painel e o console da demonstracao. Nada e encerrado alem do que o script abriu.
 param([string]$Exe = "$PSScriptRoot\..\out\cmdwatch.exe", [string]$Dest = "$PSScriptRoot\..\docs",
-      [int]$HeaderH = 26, [int]$RowH = 24)
+      [int]$HeaderH = 26, [int]$RowH = 24,
+      # idioma da interface nas capturas: pt-br para o README, en para a ficha da Store
+      [ValidateSet('pt-br','en')][string]$Lang = 'pt-br')
 $ErrorActionPreference = 'Continue'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing
 if (-not ('PW' -as [type])) { Add-Type -ReferencedAssemblies System.Drawing, Accessibility @"
@@ -112,7 +114,7 @@ if ($nodeExe) {
 }
 # captura em PT-BR com os cartoes abertos: guarda o ui.cfg e o ajusta (restaurado no final)
 $cfg = Join-Path $env:APPDATA 'cmdwatch\ui.cfg'; $cfgAntes = if (Test-Path $cfg) { [IO.File]::ReadAllText($cfg) } else { $null }
-$cfgNovo = @(@(if ($cfgAntes -ne $null) { $cfgAntes -split "`r?`n" }) | Where-Object { $_ -and $_ -notmatch '^(recolhidos|lang|ocultarWin)=' }) + @('lang=pt-br', 'ocultarWin=0'); New-Item -ItemType Directory -Force (Split-Path $cfg) | Out-Null; [IO.File]::WriteAllText($cfg, ($cfgNovo -join "`r`n"))
+$cfgNovo = @(@(if ($cfgAntes -ne $null) { $cfgAntes -split "`r?`n" }) | Where-Object { $_ -and $_ -notmatch '^(recolhidos|lang|ocultarWin)=' }) + @("lang=$Lang", 'ocultarWin=0'); New-Item -ItemType Directory -Force (Split-Path $cfg) | Out-Null; [IO.File]::WriteAllText($cfg, ($cfgNovo -join "`r`n"))
 $g = Start-Process $Exe -ArgumentList 'gui', '--quiet' -PassThru
 for ($i = 0; $i -lt 40 -and $g.MainWindowHandle -eq 0; $i++) { Start-Sleep -Milliseconds 250; $g.Refresh() }
 Start-Sleep 3
