@@ -2,8 +2,9 @@
 
 Estado verificado em 29/11/2026, no Partner Center. A release 1.4.0 já está no
 GitHub, no Scoop e no winget (PR #489709). Na Microsoft Store, a submissão 1 do
-produto MSIX está **completa** e esperando apenas o clique em
-**Submit for certification**.
+produto MSIX foi **enviada para certificação** em 29/11/2026 e está em
+**Pre-processing**. A publicação é automática assim que a certificação for
+aprovada.
 
 ## 1. Identidade do produto (lida no Partner Center)
 
@@ -87,14 +88,22 @@ Regerar as de inglês depois de uma nova versão:
 powershell -NoProfile -ExecutionPolicy Bypass -File D:\projetos-pessoal\CMDWatcher\tools\captura-readme.ps1 -Lang en -Dest D:\projetos-pessoal\CMDWatcher\docs\store\en
 ```
 
-## 6. Passo que falta
+## 6. Onde a submissão parou
 
-1. *Product submission → **Submit for certification***.
-2. A Microsoft revisa o pacote (normalmente alguns dias úteis). O aviso de
-   `runFullTrust` é revisto junto.
+1. *Submit for certification* — **feito em 29/11/2026**. O status do produto
+   passou de *In draft* para *In certification*, e a trilha de certificação
+   mostra `Submission ✓ → Pre-processing → Certification → Publishing`.
+   A Microsoft avisa que isso costuma levar algumas horas, e em alguns casos até
+   3 dias úteis.
+2. A revisão avalia o pacote e o aviso de `runFullTrust`.
 3. Depois da aprovação, a publicação é automática (opção padrão escolhida em
-   *Submission options*). Para segurar a publicação até um clique manual, troque
-   para *Don't publish this submission until I select Publish now*.
+   *Submission options*). Para segurar a publicação até um clique manual, use
+   *Modify publishing time* e troque para *Don't publish this submission until
+   I select Publish now*.
+4. Se a Microsoft recusar, o motivo aparece na página de status. O caminho mais
+   comum é o `runFullTrust`: a resposta está na justificativa enviada e no que o
+   app realmente faz (nada além de listar processos e receber eventos de
+   janela).
 
 ## 7. Detalhes que costumam travar a revisão
 
