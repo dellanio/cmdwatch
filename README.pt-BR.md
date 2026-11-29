@@ -282,6 +282,12 @@ cmdwatch.exe trace script.cmd
 | `--no-windows` | Desativa a observação de janelas da tela |
 | `--no-mask` | Desativa a máscara de dados confidenciais |
 
+**O log agora gira.** Ele deixou de ser um arquivo sem limite: cada um tem no
+máximo 8 MB e, ao chegar no teto, vira `cmdwatch-log.jsonl.1`; o `.1` antigo
+vira `.2` e assim por diante, até 5 gerações — ou seja, o log nunca passa de
+~40 MB em disco. Nada se perde: todas as linhas continuam siendo JSONL válido
+em algum dos arquivos.
+
 ---
 
 ## ⚙️ Motores de Captura

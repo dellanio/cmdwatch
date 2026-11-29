@@ -21,7 +21,7 @@ namespace CmdWatch.Gui
         private readonly Options _opts;
         private readonly Watcher _watcher = new Watcher();
         private IEngine _engine;
-        private StreamWriter _log;
+        private RotatingWriter _log;
         private string _logPath = "";
         private string _engineName = "polling";
         private bool _paused;

@@ -108,7 +108,7 @@ opcoes do trace:
             var watcher = new Watcher { Filter = o.Filter, TrackChildren = o.NoChildren == false, Verbose = o.Verbose };
             watcher.IntervaloLentoMs = o.Interval;
             watcher.IntervaloRapidoMs = o.FastInterval > 0 ? o.FastInterval : 50;
-            StreamWriter log = null;
+            RotatingWriter log = null;
             object logLock = new object();
 
             LogOpen ab = new LogOpen();

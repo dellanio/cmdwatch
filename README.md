@@ -279,6 +279,12 @@ cmdwatch.exe trace script.cmd
 | `--no-windows` | Disables window tracking on screen |
 | `--no-mask` | Disables sensitive data redaction |
 
+**The log rotates.** It is no longer an unbounded file: each one is capped at
+8 MB, and when it reaches the cap it becomes `cmdwatch-log.jsonl.1`, the old
+`.1` becomes `.2`, and so on — up to 5 generations, so the log never occupies
+more than ~40 MB on disk. Nothing is lost: every line stays valid JSONL in one
+of the files.
+
 ---
 
 ## ⚙️ Capture Engines Comparison
