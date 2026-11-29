@@ -1,10 +1,10 @@
 {
-    "version": "1.3.2",
+    "version": "1.4.0",
     "description": "Monitor de sessões CMD em tempo real: quem chamou o script, cada comando executado, as janelas abertas e o consumo de CPU e memória de cada processo da máquina.",
     "homepage": "https://github.com/dellanio/cmdwatch",
     "license": "MIT",
-    "url": "https://github.com/dellanio/cmdwatch/releases/download/v1.3.2/cmdwatch.exe",
-    "hash": "F823FCEBDD3A618FC8E761A1320A3D6C59529130AEB30408A5156931D92BFEDF",
+    "url": "https://github.com/dellanio/cmdwatch/releases/download/v1.4.0/cmdwatch.exe",
+    "hash": "92F9E6C1B698D6B97040A2BEB5FBA446923A2363B0E7083A739CB4A47C699FF5",
     "bin": "cmdwatch.exe",
     "checkver": {
         "url": "https://github.com/dellanio/cmdwatch/releases/latest",
@@ -12,11 +12,11 @@
     },
     "autoupdate": {
         "url": "https://github.com/dellanio/cmdwatch/releases/download/v$version/cmdwatch.exe",
-        "hash": "F823FCEBDD3A618FC8E761A1320A3D6C59529130AEB30408A5156931D92BFEDF"
+        "hash": "92F9E6C1B698D6B97040A2BEB5FBA446923A2363B0E7083A739CB4A47C699FF5"
     },
     "notes": [
-        "Painel gráfico com sessões CMD e retrato vivo da máquina (CPU e memória).",
-        "Acompanhe scripts .cmd/.bat: autor, comandos executados e janelas abertas.",
-        "Botão Esconder Windows na aba de processos: deixa na lista só o que você instalou por fora."
+        "Painel redesenhado: barra lateral retrátil, busca global e faixa de indicadores ao vivo.",
+        "Novo ícone do produto e inglês como idioma padrão (português do Brasil continua disponível).",
+        "Acompanhe scripts .cmd/.bat: autor, comandos executados e janelas abertas."
     ]
 }

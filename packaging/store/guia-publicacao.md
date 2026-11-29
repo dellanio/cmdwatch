@@ -7,7 +7,7 @@ Microsoft Store estão todos pendentes de ação no Partner Center.
 
 | Item | Onde | Situação |
 |---|---|---|
-| Pacote MSIX gerado | `out\msix\cmdwatch_1.3.2.0_x64.msix` | 453 KB, empacotamento validado (`makeappx` ok) |
+| Pacote MSIX gerado | `out\msix\cmdwatch_1.4.0.0_x64.msix` | 453 KB, empacotamento validado (`makeappx` ok) |
 | Manifesto com placeholders | `packaging\msix\AppxManifest.template.xml` | `@@NAME@@`, `@@PUBLISHER@@`, `@@VERSION@@`, `@@PUBDISPLAY@@` |
 | Gerador do pacote | `tools\gerar-msix.ps1` | monta o layout, gera os logos a partir de `assets\icon-master.png` e chama o `makeappx` |
 | Texto da ficha (EN e PT-BR) | `packaging\store\listing.md` | descrição curta, descrição, termos de busca, justificativa do `runFullTrust` |
@@ -108,10 +108,9 @@ D:\ferramentas\msstore-cli\msstore.exe publish `
 
 - A versão do MSIX tem que ser **maior ou igual** à do `cmdwatch.exe` dentro do
   pacote (o Windows bloqueia instalar um pacote com versão menor que o app).
-  Hoje o exe é `1.3.2.0`; se a 1.4.0 for publicada antes, gere o MSIX com o exe
-  novo e a versão `1.4.0.0`.
-- As capturas em `docs\store\en\` mostram o cabeçalho com `v1.3.2`. Se sair a
-  1.4.0 antes da submissão, regere com:
+  Hoje o exe é `1.4.0.0` e o pacote gerado é `cmdwatch_1.4.0.0_x64.msix` — batem.
+- As capturas em `docs\store\en\` mostram o cabeçalho com `v1.4.0`. Para refazer
+  depois de uma nova versão:
   ```
   powershell -NoProfile -ExecutionPolicy Bypass -File D:\projetos-pessoal\CMDWatcher\tools\captura-readme.ps1 -Lang en -Dest D:\projetos-pessoal\CMDWatcher\docs\store\en
   ```

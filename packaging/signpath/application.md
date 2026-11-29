@@ -16,7 +16,7 @@ em português.
 | Project name | `cmdwatch` |
 | Homepage | https://github.com/dellanio/cmdwatch |
 | Download / release page | https://github.com/dellanio/cmdwatch/releases/latest |
-| Latest release | https://github.com/dellanio/cmdwatch/releases/tag/v1.3.2 |
+| Latest release | https://github.com/dellanio/cmdwatch/releases/tag/v1.4.0 |
 | License | MIT (`LICENSE` no repositório) |
 | Platform | Windows (x64, .NET Framework 4.8) |
 | Product name in signed files | `cmdwatch` |
@@ -39,8 +39,8 @@ em português.
 | Licença OSI, sem dual-licensing | MIT,License única | arquivo `LICENSE` |
 | Sem código proprietário | Só código próprio; dependências: apenas System Libraries do .NET Framework | `src/` não referencia nenhuma biblioteca de terceiros |
 | Sem malware | Ferramenta observadora de execução de scripts; nada é baixado, executado ou instalado em nome do usuário | inspeção do código |
-| Projeto mantido | Corrigido e publicado ativamente (v1.3.2 em 2026-11-26) | histórico de commits e releases |
-| **Já publicado na forma a ser assinada** | Binário único `cmdwatch.exe` em release | v1.3.2 |
+| Projeto mantido | Corrigido e publicado ativamente (v1.4.0 em 2026-11-28) | histórico de commits e releases |
+| **Já publicado na forma a ser assinada** | Binário único `cmdwatch.exe` em release | v1.4.0 |
 | Funcionalidade documentada | README com descrição, capturas e modos de uso | `README.md` / `README.pt-BR.md` |
 | **Política de assinatura na home page** | Seção “Code signing policy” com a frase exigida, papéis e privacidade | README (en e pt-BR) |
 | **Metadata do arquivo** | `ProductName=cmdwatch`, `ProductVersion=<versão>` gravados pelo build e verificados no CI | `build.ps1` + `.github/workflows/build.yml` |

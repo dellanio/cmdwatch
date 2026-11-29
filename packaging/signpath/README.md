@@ -22,7 +22,7 @@ Microsoft Store (contradiz o produto portátil).
 | Item | Situação |
 |---|---|
 | Licença OSI | ✅ MIT |
-| Release já publicada no formato a assinar | ✅ v1.3.2 (`cmdwatch.exe` portátil) |
+| Release já publicada no formato a assinar | ✅ v1.4.0 (`cmdwatch.exe` portátil) |
 | Funcionalidade documentada | ✅ README en + pt-BR |
 | Política de assinatura na home page | ✅ seção “Code signing policy” nos dois READMEs, com a frase exigida, os papéis e a privacidade |
 | Metadata do arquivo (`ProductName` / `ProductVersion`) | ✅ gerada pelo `build.ps1` a partir de `src/Program.cs`; o build falha se faltar |
