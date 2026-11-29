@@ -9,7 +9,7 @@ dependem de você ou da conta.
 |---|---|
 | Nome do produto | CMDWatcher |
 | Categoria | Developer tools |
-| Preço | US$ 4,99 (faixa de preço mais próxima de US$ 5; confirme na tabela do Partner Center) |
+| Preço | US$ 0 (Free). Conta de desenvolvedor individual: a Microsoft só permite Free. Para cobrar US$ 4,99 é preciso conta de empresa. |
 | Teste gratuito | Nenhum. A versão portátil gratuita continua no GitHub. |
 | Mercados | Todos os disponíveis (sugestão) |
 | Idiomas da ficha | English (United States) e Português (Brasil) |
@@ -99,3 +99,6 @@ inglês depois de uma nova versão:
 `tools\captura-readme.ps1 -Lang en -Dest docs\store\en`
 
 Ícone da loja (1:1, 300x300 ou maior): `assets/icon-preview.png` (512x512).
+
+As artes da ficha (tile 300x300, 150x150, 71x71, poster 9:16, box art 1:1 e hero
+art 16:9) são geradas por `tools\gera-imagens-store.ps1` em `out\store\`.

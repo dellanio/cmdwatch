@@ -1,120 +1,110 @@
 # Guia de publicação na Microsoft Store — CMDWatcher
 
-Estado verificado em 28/11/2026. Nenhum item foi publicado: a GitHub, o Scoop e a
-Microsoft Store estão todos pendentes de ação no Partner Center.
+Estado verificado em 29/11/2026, no Partner Center. A release 1.4.0 já está no
+GitHub, no Scoop e no winget (PR #489709). Na Microsoft Store, a submissão 1 do
+produto MSIX está **completa** e esperando apenas o clique em
+**Submit for certification**.
 
-## 1. O que já está pronto (verificado)
+## 1. Identidade do produto (lida no Partner Center)
 
-| Item | Onde | Situação |
-|---|---|---|
-| Pacote MSIX gerado | `out\msix\cmdwatch_1.4.0.0_x64.msix` | 453 KB, empacotamento validado (`makeappx` ok) |
-| Manifesto com placeholders | `packaging\msix\AppxManifest.template.xml` | `@@NAME@@`, `@@PUBLISHER@@`, `@@VERSION@@`, `@@PUBDISPLAY@@` |
-| Gerador do pacote | `tools\gerar-msix.ps1` | monta o layout, gera os logos a partir de `assets\icon-master.png` e chama o `makeappx` |
-| Texto da ficha (EN e PT-BR) | `packaging\store\listing.md` | descrição curta, descrição, termos de busca, justificativa do `runFullTrust` |
-| Capturas em inglês (6) | `docs\store\en\*.png` | 1440x880, geradas por `tools\captura-readme.ps1 -Lang en` |
-| Capturas em português (6) | `docs\*.png` | as do README |
-| Ícone da loja | `assets\icon-preview.png` | 512x512 |
-| Política de privacidade | `docs\PRIVACY.md` | EN e PT-BR |
-| CLI da Store | `D:\ferramentas\msstore-cli\msstore.exe` | v0.4.4.3, instalado e **configurado** |
-
-Configuração que a CLI já tem guardada (`msstore info`):
-
-| Chave | Valor |
+| Valor | Campo |
 |---|---|
-| Seller Id | `96485690` |
-| Tenant Id | `7e17ed9c-e99f-47f7-959f-55bb8fc501d7` |
-| Client Id (aplicativo do Entra) | `2b57a6fc-8aa4-4672-bae7-ebe3d748d624` |
+| `DellanioAlencar.CMDWatcher` | Package/Identity/Name |
+| `CN=27263E4E-C345-4314-8106-51F5BFDDDF9B` | Package/Identity/Publisher |
+| `Dellanio Alencar` | PublisherDisplayName |
+| `DellanioAlencar.CMDWatcher_c8ncaygsbb6qw` | PFN |
+| `9NRCDB97SZLM` | Store ID do produto MSIX |
+| `1152921505702528986` | Id da submissão 1 |
 
-## 2. Bloqueio atual (medido)
+O produto **MSIX já existia** com o nome "CMDWatcher" (status *Not submitted*).
+O produto do executável chama-se "CMDWatcher EXE". Não foi preciso renomear nem
+excluir nada.
 
-`msstore apps list` falha:
+## 2. A CLI da Microsoft Store não funciona nesta conta
+
+A conta do Partner Center é de **desenvolvedor individual**: a aba *Microsoft
+Entra applications* (Account settings → User management) simplesmente não existe,
+e a rota `/usermanagement/entraapplications` responde *"You are not authorized for
+this action"*. Consequência:
 
 ```
-GET https://manage.devcenter.microsoft.com/v1.0/my/applications?*
+D:\ferramentas\msstore-cli\msstore.exe apps list
 -> 400 {"code":"Unauthorized","message":"A valid account could not be found with given authorization token."}
 ```
 
 O token é emitido (o segredo do aplicativo do Entra vale), mas o Partner Center não
-consegue mapear o aplicativo para uma conta. Falta a associação do aplicativo do
-Entra com a conta do Partner Center.
+consegue mapear o aplicativo para uma conta. **Toda a submissão foi feita pelo
+site.** Para destravar a CLI seria preciso associar o aplicativo do Entra
+`2b57a6fc-8aa4-4672-bae7-ebe3d748d624` com a função **Manager** — o que exige
+uma conta de empresa com administrador global no tenant.
 
-## 3. Caminho A — com a CLI (recomendado, conta de empresa)
+## 3. O que foi feito no Partner Center
 
-1. No **Partner Center**: *Account settings → User management → aba Microsoft Entra
-   applications → Add Microsoft Entra application*. Escolha o aplicativo
-   `2b57a6fc-8aa4-4672-bae7-ebe3d748d624` e dê a ele a função **Manager**.
-   (Se o Partner Center pedir para associar um tenant antes, associe o
-   `7e17ed9c-e99f-47f7-959f-55bb8fc501d7`.) É preciso entrar com uma conta que
-   seja Manager e tenha permissão de administrador global no tenant.
-2. Confirme:
-   ```
-   D:\ferramentas\msstore-cli\msstore.exe apps list
-   ```
-   O produto tem que aparecer. Enquanto der `Unauthorized`, o passo 3 não funciona.
-
-## 4. Caminho B — sem a CLI (conta de desenvolvedor individual)
-
-Se a aba *Microsoft Entra applications* não existir na conta (conta individual sem
-tenant de empresa), a CLI não funciona: a submissão é feita na mão pelo site.
-
-1. No Partner Center, crie o produto e reserve o nome (veja a seção 5).
-2. *Product → Packages → upload do pacote*: envie
-   `out\msix\cmdwatch_<versão>_x64.msix`.
-3. Preencha a ficha com o texto de `packaging\store\listing.md`, as capturas de
-   `docs\store\en\` e o ícone `assets\icon-preview.png`.
-4. Envie para certificação.
-
-## 5. Produto e identidade (a informação que só você tem)
-
-O nome "CMDWatcher" está com o produto EXE/MSI. Escolha uma das duas:
-
-- **renomear ou excluir** o produto EXE/MSI e reservar "CMDWatcher" para o MSIX
-  (recomendado: a ficha, o manifesto e o nome do app já assumem esse nome); ou
-- criar o MSIX com outro nome, como **"CMDWatcher Monitor"**.
-
-Depois de criar/reservar o produto, em *Product → Product identity*, leia e anote:
-
-| Valor | Campo | Exemplo provisório |
+| Seção | Situação | O que foi feito |
 |---|---|---|
-| `Package/Identity/Name` | Identity Name | `Dellanio.CMDWatcher` |
-| `Package/Identity/Publisher` | Publisher (DN) | `CN=Dellanio` |
-| — | PublisherDisplayName | `Dellanio` |
+| Pricing and availability | Complete | Preço base **US$ 0 (Free)** — limite da conta de desenvolvedor individual. Todos os mercados. |
+| Properties | Complete | Categoria *Developer tools*, sem dados pessoais, política de privacidade, site e suporte do GitHub. |
+| Age ratings | Complete | IARC: app type "All Other App Types", 9 perguntas respondidas "No". Resultado gerado: **IARC 3+**, ESRB Everyone, PEGI 3+, USK Everyone, DJCTQ (Brasil) All ages. |
+| Packages | Complete | `cmdwatch_1.4.0.0_x64.msix` (442,7 KB), estado **Validated**, família "Windows 10/11 Desktop". Aviso esperado: `runFullTrust` requer aprovação. |
+| Store listings | Complete | EN (languageid 4) e PT-BR (languageid 74), ambas com 6 capturas, 8 *Product features*, descrição e novidades. |
+| Submission options | Complete | Publicação automática ao aprovar a certificação + justificativa do `runFullTrust` (469 caracteres). |
 
-## 6. Gerar o pacote com a identidade real
+## 4. Pacote enviado
+
+Regerado com a identidade real:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File D:\projetos-pessoal\CMDWatcher\tools\gerar-msix.ps1 `
-  -IdentityName '<Package/Identity/Name>' `
-  -Publisher '<Package/Identity/Publisher>' `
-  -PublisherDisplayName '<PublisherDisplayName>'
+  -IdentityName "DellanioAlencar.CMDWatcher" `
+  -Publisher "CN=27263E4E-C345-4314-8106-51F5BFDDDF9B" `
+  -PublisherDisplayName "Dellanio Alencar"
 ```
 
-Saída: `out\msix\cmdwatch_<versão>_x64.msix`. A versão vem do `FileVersion` do
-`out\cmdwatch.exe` e precisa ser `x.y.z.0` (a Store recusa o resto).
+Saída: `out\msix\cmdwatch_1.4.0.0_x64.msix` (453.283 bytes). A versão do pacote
+tem que ser `x.y.z.0` e **maior ou igual** à do `cmdwatch.exe` embutido (hoje
+`1.4.0.0`) — o Windows bloqueia instalar um pacote com versão menor que o app.
 
-## 7. Enviar como rascunho (Caminho A)
+## 5. Imagens da loja
 
-```powershell
-D:\ferramentas\msstore-cli\msstore.exe publish `
-  -i D:\projetos-pessoal\CMDWatcher\out\msix `
-  -id <ProductId> `
-  --noCommit
+`tools\gera-imagens-store.ps1` gera tudo a partir de `assets\icon-master.png`,
+sobre o fundo `#171717` do produto:
+
+| Arquivo | Tamanho | Slot na Store |
+|---|---|---|
+| `store-icon-300x300.png` | 300x300 | 1:1 App tile icon |
+| `store-icon-150x150.png` | 150x150 | 1:1 (tile pequeno) |
+| `store-icon-71x71.png` | 71x71 | 1:1 (tile minúsculo) |
+| `store-poster-1440x2160.png` | 1440x2160 | 9:16 Poster art (obrigatório no Xbox) |
+| `store-boxart-2160x2160.png` | 2160x2160 | 1:1 Box art |
+| `store-hero-1920x1080.png` | 1920x1080 | 16:9 Super hero art |
+
+Saída: `out\store\`.
+
+Capturas de tela: 6 em inglês em `docs\store\en\` e 6 em português em `docs\`.
+Regerar as de inglês depois de uma nova versão:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File D:\projetos-pessoal\CMDWatcher\tools\captura-readme.ps1 -Lang en -Dest D:\projetos-pessoal\CMDWatcher\docs\store\en
 ```
 
-`--noCommit` deixa a submissão como **rascunho**: ela aparece no Partner Center e
-**não** vai para certificação. O `ProductId` sai de `msstore apps list`.
+## 6. Passo que falta
 
-## 8. Antes de enviar
+1. *Product submission → **Submit for certification***.
+2. A Microsoft revisa o pacote (normalmente alguns dias úteis). O aviso de
+   `runFullTrust` é revisto junto.
+3. Depois da aprovação, a publicação é automática (opção padrão escolhida em
+   *Submission options*). Para segurar a publicação até um clique manual, troque
+   para *Don't publish this submission until I select Publish now*.
 
-- A versão do MSIX tem que ser **maior ou igual** à do `cmdwatch.exe` dentro do
-  pacote (o Windows bloqueia instalar um pacote com versão menor que o app).
-  Hoje o exe é `1.4.0.0` e o pacote gerado é `cmdwatch_1.4.0.0_x64.msix` — batem.
-- As capturas em `docs\store\en\` mostram o cabeçalho com `v1.4.0`. Para refazer
-  depois de uma nova versão:
-  ```
-  powershell -NoProfile -ExecutionPolicy Bypass -File D:\projetos-pessoal\CMDWatcher\tools\captura-readme.ps1 -Lang en -Dest D:\projetos-pessoal\CMDWatcher\docs\store\en
-  ```
-- A ficha em `packaging\store\listing.md` está pronta em EN e PT-BR, com a
-  justificativa do `runFullTrust` (a Store exige justificativa para recurso
-  restrito).
-- Sem assinatura: o pacote vai sem assinatura e a Store assina na publicação.
+## 7. Detalhes que costumam travar a revisão
+
+- **Sem assinatura**: o pacote foi enviado sem assinatura; a Store assina na
+  publicação. Isso é esperado para envio pelo Partner Center.
+- **`runFullTrust`**: recurso restrito que exige justificativa. A justificativa
+  enviada descreve as APIs Win32 usadas (CreateToolhelp32Snapshot,
+  NtQuerySystemInformation, EnumWindows, SetWinEventHook out-of-context) e
+  afirma que o app não injeta código, não altera memória de outros processos e
+  só encerra processo após confirmação explícita do usuário.
+- **Sem rede, sem telemetria, sem conta** — o app funciona offline.
+- **Teste**: abrir o app, abrir um Prompt de Comando e executar um `.cmd` já faz
+  a sessão aparecer no painel. Boa forma de demonstrar na revisão.
