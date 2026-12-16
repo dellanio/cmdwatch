@@ -29,7 +29,7 @@ e a rota `/usermanagement/entraapplications` responde *"You are not authorized f
 this action"*. Consequência:
 
 ```
-D:\ferramentas\msstore-cli\msstore.exe apps list
+msstore.exe apps list
 -> 400 {"code":"Unauthorized","message":"A valid account could not be found with given authorization token."}
 ```
 
@@ -55,7 +55,7 @@ uma conta de empresa com administrador global no tenant.
 Regerado com a identidade real:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File D:\projetos-pessoal\CMDWatcher\tools\gerar-msix.ps1 `
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\gerar-msix.ps1 `
   -IdentityName "DellanioAlencar.CMDWatcher" `
   -Publisher "CN=27263E4E-C345-4314-8106-51F5BFDDDF9B" `
   -PublisherDisplayName "Dellanio Alencar"
@@ -85,7 +85,7 @@ Capturas de tela: 6 em inglês em `docs\store\en\` e 6 em português em `docs\`.
 Regerar as de inglês depois de uma nova versão:
 
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -File D:\projetos-pessoal\CMDWatcher\tools\captura-readme.ps1 -Lang en -Dest D:\projetos-pessoal\CMDWatcher\docs\store\en
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\captura-readme.ps1 -Lang en -Dest .\docs\store\en
 ```
 
 ## 6. Onde a submissão parou

@@ -1,0 +1,9 @@
+cmdwatch
+Distributed under the MIT License (see LICENSE).
+
+Bundled assets
+
+- assets/icon-master.png: source image of the application icon.
+- assets/icon-preview.png: copy of the source image, shown in the README.
+- assets/cmdwatch.ico, assets/cmdwatch-32.ico: generated from assets/icon-master.png by
+  tools/Generate-Icon.ps1.

@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Continue"
 Add-Type -AssemblyName System.Windows.Forms
 $base = Join-Path $env:TEMP "cmdw-tests"
-$exe  = "D:\projetos-pessoal\CMDWatcher\out\cmdwatch.exe"
+$exe  = Join-Path (Split-Path $PSScriptRoot) "out\cmdwatch.exe"
 $logs = Join-Path $base "logs"
 New-Item -ItemType Directory -Force -Path (Join-Path $base "repro"), $logs | Out-Null
 Get-Process cmdwatch -EA SilentlyContinue | Stop-Process -Force

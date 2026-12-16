@@ -1,6 +1,6 @@
 ﻿# Revisão CMDWatcher 1.1.0 (f31af55)
 
-Data: 2026-11-03 (America/Sao_Paulo). Máquina: dell-ryzen. Sem git — alterações diretas no código. Backup: `D:\projetos-pessoal\CMDWatcher\.backup-f31af55\` (src + README + release-notes).
+Data: 2026-11-03 (America/Sao_Paulo). Máquina: dell-ryzen. Sem git — alterações diretas no código. Backup: `.backup-f31af55\` (src + README + release-notes).
 
 ## 1. Arquivos alterados
 
@@ -169,7 +169,7 @@ commit-v111.txt, release-notes-1.1.1.md, release-notes-1.1.0-corrigida.md, valid
   - Compila (19 fontes).
   - Fallback sem admin verificado: stderr `[!] motor etw exige administrador; usando 'polling'.`, banner `motor: polling (sem admin)`.
 - **Caminho elevado NÃO validado.** Exige UAC e eu não rodo como admin. Para validar, abra o PowerShell **como administrador** e rode:
-  `powershell -NoProfile -ExecutionPolicy Bypass -File D:\projetos-pessoal\CMDWatcher\tools\test-etw.ps1`
+  `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\test-etw.ps1`
   O critério para passar é 8/8 `batch_open` com linha de comando e chamador.
 - Sem admin, depois da remoção do sensor (8 `.cmd` ocultos, máquina parada):
 
@@ -184,7 +184,7 @@ commit-v111.txt, release-notes-1.1.1.md, release-notes-1.1.0-corrigida.md, valid
 ### Higiene-Remocao
 - **22:49: capturada** (log `%TEMP%\cmdw-tests\logs\higiene-2249.jsonl`).
   - 22:49:01.645 `batch_open` de `higiene-remocao.cmd`, cmdPid 60976.
-  - cmdLine: `C:\WINDOWS\SYSTEM32\cmd.exe /c ""D:\projetos\hermes-fabrica\scripts\higiene-remocao.cmd""`.
+  - cmdLine: `C:\WINDOWS\SYSTEM32\cmd.exe /c ""...\hermes-fabrica\scripts\higiene-remocao.cmd""`.
   - Chamador: svchost (3732).
   - 22:49:01.668 `window_open` ConsoleWindowClass com o título `C:\WINDOWS\SYSTEM32\cmd.exe`.
   - 22:49:06.851 autor atualizado para python.exe elevado (hermes venv).
@@ -192,7 +192,7 @@ commit-v111.txt, release-notes-1.1.1.md, release-notes-1.1.0-corrigida.md, valid
 - **23:49: capturada** por um monitor oculto rodando de 23:45:48 a 23:52:33 (log `higiene-2349.jsonl`).
   - 23:49:01.606 `batch_open`, cmdPid 48932, mesma cmdLine, chamador svchost (3732).
   - 23:49:01.651 `window_open` ConsoleWindowClass.
-  - 23:49:07.563 autor python.exe (pid 9708, `...hermes-agent\venv\Scripts\python.exe -B D:\projetos\hermes-fabrica\scrip...`).
+  - 23:49:07.563 autor python.exe (pid 9708, `...hermes-agent\venv\Scripts\python.exe -B ...\hermes-fabrica\scrip...`).
   - 23:49:26.347 `window_hide` e `window_close`; 23:49:26.810 `batch_close`.
   - Tarefa: LastRunTime 23:49:01, resultado 0.
 - A tarefa nunca foi disparada manualmente.
@@ -295,11 +295,11 @@ commit-v111.txt, release-notes-1.1.1.md, release-notes-1.1.0-corrigida.md, valid
 
 **Observação:** o erro 183 (ERROR_ALREADY_EXISTS) indica que provavelmente ficou uma sessão `CMDWatcher-Processos` aberta pela execução elevada que caiu. Sem admin não dá para confirmar nem parar. A próxima execução elevada a encerra (`PararSessaoAntiga`); se quiser encerrar à mão: `logman stop CMDWatcher-Processos -ets` (admin).
 
-**Ainda pendente (admin):** `powershell -NoProfile -ExecutionPolicy Bypass -File D:\projetos-pessoal\CMDWatcher\tools\test-etw.ps1`. Sucesso = stderr vazio, `capturados com linha de comando e chamador: 8/8` (o script exige 8), `PASSOU`, exit 0.
+**Ainda pendente (admin):** `powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\test-etw.ps1`. Sucesso = stderr vazio, `capturados com linha de comando e chamador: 8/8` (o script exige 8), `PASSOU`, exit 0.
 ## Rodada 5 — validação elevada do ETW, D5 no CLI, máscara de segredos, encerramento seguro (04/11/2026, ~01:00–01:15 BRT)
 
 ### Validação elevada do D2/ETW (rodada pelo usuário como administrador, depois da correção do cast)
-`powershell -NoProfile -ExecutionPolicy Bypass -File D:\projetos-pessoal\CMDWatcher\tools\test-etw.ps1` → **stderr vazio, 8/8 capturados com linha de comando e chamador, CPU 5,5% de 1 núcleo, PASSOU.** O motor `etw` está validado; a opção 3 do D2 está completa.
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\test-etw.ps1` → **stderr vazio, 8/8 capturados com linha de comando e chamador, CPU 5,5% de 1 núcleo, PASSOU.** O motor `etw` está validado; a opção 3 do D2 está completa.
 
 ### D5 no CLI (autor `git.exe` em vez do python que chamou)
 - **Causa:** no modo terminal a ConsoleProbe não roda, então a janela de console (Pseudo/ConsoleWindowClass) ficava com o autor = dono = o programa que abriu o console (`git.exe`), e a Cascadia herdava isso.

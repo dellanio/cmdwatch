@@ -456,10 +456,10 @@ explica por que não conseguiu.
 O aviso aparece no cabeçalho (o mesmo bloco no terminal e no painel):
 
 ```
-    log        : C:\Users\voce\AppData\Local\cmdwatch\cmdwatch-log.jsonl
+    log        : C:\Users\usuario\AppData\Local\cmdwatch\cmdwatch-log.jsonl
     filtro     : (todos)
 capturando ... (Ctrl+C para sair)
-    aviso      : log movido para C:\Users\voce\AppData\Local\cmdwatch\cmdwatch-log.jsonl: o diretório atual não permite escrita
+    aviso      : log movido para C:\Users\usuario\AppData\Local\cmdwatch\cmdwatch-log.jsonl: o diretório atual não permite escrita
 ```
 
 Detalhe menor que também mudou: o log escrito pelo painel passou a ser
