@@ -1,9 +1,10 @@
 # summarize-log.ps1 - resume o log JSONL do cmdwatch: sessoes, scripts e buracos.
 param(
-    [string]$Log = 'D:\projetos-pessoal\CMDWatcher\cmdwatch-log.jsonl'
+    [string]$Log
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $Log) { $Log = Join-Path (Split-Path $PSScriptRoot) 'cmdwatch-log.jsonl' }
 if (-not (Test-Path $Log)) { throw "log nao encontrado: $Log" }
 
 $linhas = Get-Content $Log

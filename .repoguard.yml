@@ -1,0 +1,62 @@
+# Reviewed false positives. Renew or drop these on expiry.
+waivers:
+- id: secrets.secret-in-history
+  file: README.md
+  line: 336
+  reason: "Made-up value that documents or tests the secret masking feature; not a real credential"
+  author: Dellanio
+  expires_on: 2027-03-10
+- id: secrets.secret-in-history
+  file: README.md
+  line: 800
+  reason: "Made-up value that documents or tests the secret masking feature; not a real credential"
+  author: Dellanio
+  expires_on: 2027-03-10
+- id: secrets.secret-in-history
+  file: docs/revisao-1.1.0.md
+  line: 312
+  reason: "Made-up value that documents or tests the secret masking feature; not a real credential"
+  author: Dellanio
+  expires_on: 2027-03-10
+- id: secrets.secret-in-history
+  file: tools/test-defeitos.ps1
+  line: 102
+  reason: "Made-up value that documents or tests the secret masking feature; not a real credential"
+  author: Dellanio
+  expires_on: 2027-03-10
+- id: secrets.secret-in-history
+  file: tools/test-defeitos.ps1
+  line: 104
+  reason: "Made-up value that documents or tests the secret masking feature; not a real credential"
+  author: Dellanio
+  expires_on: 2027-03-10
+- id: secrets.secret-in-history
+  file: tools/test-defeitos.ps1
+  line: 109
+  reason: "Made-up value that documents or tests the secret masking feature; not a real credential"
+  author: Dellanio
+  expires_on: 2027-03-10
+- id: secrets.secret-in-history
+  file: tools/test-painel.ps1
+  line: 109
+  reason: "Made-up value that documents or tests the secret masking feature; not a real credential"
+  author: Dellanio
+  expires_on: 2027-03-10
+- id: secrets.secret-in-history
+  file: tools/test-painel.ps1
+  line: 110
+  reason: "Made-up value that documents or tests the secret masking feature; not a real credential"
+  author: Dellanio
+  expires_on: 2027-03-10
+- id: personal-data.email
+  file: tools/test-defeitos.ps1
+  line: 102
+  reason: "Not an e-mail: made-up user:password in a test URL"
+  author: Dellanio
+  expires_on: 2027-03-10
+- id: patterns.code.sql-injection
+  file: src/Monitor.cs
+  line: 359
+  reason: "WMI query, not SQL; the only variable is an int process id"
+  author: Dellanio
+  expires_on: 2027-03-10

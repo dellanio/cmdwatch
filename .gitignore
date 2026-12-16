@@ -20,7 +20,15 @@ Desktop.ini
 # Backups locais
 .backup*/
 
+# Segredos locais
+.env
+.env.*
+*.pem
+*.pfx
+*.snk
+
 # Capturas intermediarias de teste
+tmp/
 docs/screens/*
 !docs/screens/painel-v2.png
 
